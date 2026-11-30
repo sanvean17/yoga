@@ -102,6 +102,8 @@ floor_poses = {"cat", "cow", "openbook_f", "knee1_f", "calf_floor", "seated_cros
                "step_back_R_knee", "step_back_L_knee", "seated_fold",
                "child", "bridge", "wipers", "savasana"}
 
+supported_poses = {"pyramid_wall", "dog_wall", "clock_supported"}
+
 def illustration(pose):
     if pose in chair_poses or pose.startswith(("chair_", "c_")):
         label, style = t("SILLA", "CHAISE"), "lc"
@@ -109,7 +111,7 @@ def illustration(pose):
         label, style = t("SUELO", "SOL"), "lf"
     elif pose == "clock_one_hand":
         label, style = t("MÁS COMPLETO", "PLUS COMPLET"), "lx"
-    elif pose in {"pyramid_wall", "dog_wall", "clock_supported"}:
+    elif pose in supported_poses:
         label, style = t("DE PIE CON APOYO", "DEBOUT AVEC APPUI"), "lp"
     else:
         label, style = t("DE PIE", "DEBOUT"), "lp"
@@ -255,9 +257,7 @@ pages = [
   )),
 ]
 
-title = t("Yoga suave · Saludo al sol A", "Yoga doux · Salutation au soleil A")
-language = "fr" if fr else "es"
-css = legacy["CSS"] + """
+CSS = legacy["CSS"] + """
 .qgrid { align-items: start; }
 .qcue { font-size: 11pt; line-height: 1.26; }
 .qn { font-size: 11.5pt; }
@@ -269,22 +269,30 @@ css = legacy["CSS"] + """
 .floor-page .qgrid.c1 .qc.c2 { flex-direction: row; align-items: center; }
 .floor-page .qgrid.c1 .qf.row2 { width: 46mm; gap: 1.5mm; }
 """
-top = legacy["P_ALL"][0].replace("Clase 5", "Clase 6").replace("Cours 5", "Cours 6")
-top = re.sub(r"<h1>.*?</h1>", f"<h1>{title}</h1>", top)
-document = (f'<!doctype html><html lang="{language}"><meta charset="utf-8">'
-            f'<title>{title}</title><style>{css}</style><body>')
-for index, page in enumerate(pages):
-    if index != 1:
-        page_class = "pg floor-page" if index == 6 else "pg"
-        document += f'<section class="{page_class}">' + (top if index == 0 else "")
-    if index == 3:
-        document += legacy["part"](1, "De pie, en la silla o en la esterilla", "Debout, sur chaise ou au tapis")
-    if index == 6:
-        document += legacy["part"](2, "En la silla o en el suelo", "Sur la chaise ou au sol")
-    document += "".join(block(*entry) for entry in page)
-    if index != 0:
-        document += "</section>"
-destination = Path(__file__).resolve().parent.parent / "build" / f"yoga_clase6_{language.upper()}.html"
+
+def write_course(number, title, course_pages, references):
+    language = "fr" if fr else "es"
+    top = legacy["P_ALL"][0].replace("Clase 5", f"Clase {number}").replace("Cours 5", f"Cours {number}")
+    top = re.sub(r"<h1>.*?</h1>", f"<h1>{title}</h1>", top)
+    document = (f'<!doctype html><html lang="{language}"><meta charset="utf-8">'
+                f'<title>{title}</title><style>{CSS}</style><body>')
+    for index, page in enumerate(course_pages):
+        if index != 1:
+            page_class = "pg floor-page" if index == 6 else "pg"
+            document += f'<section class="{page_class}">' + (top if index == 0 else "")
+        if index == 3:
+            document += legacy["part"](1, "De pie, en la silla o en la esterilla", "Debout, sur chaise ou au tapis")
+        if index == 6:
+            document += legacy["part"](2, "En la silla o en el suelo", "Sur la chaise ou au sol")
+        document += "".join(block(*entry) for entry in page)
+        if index != 0:
+            document += "</section>"
+    links = " · ".join(f'<a href="{url}">{label}</a>' for label, url in references)
+    document = document.removesuffix("</section>") + f'<p style="font-size:9pt">{t("Fuentes", "Sources")} — {links}</p></section>'
+    destination = Path(__file__).resolve().parent.parent / "build" / f"yoga_clase{number}_{language.upper()}.html"
+    destination.write_text(document + "</body></html>", encoding="utf-8")
+
+
 sources = [
     ("Central University of Tamil Nadu · Surya Namaskar and Pranayama", "https://cutn.ac.in/wp-content/uploads/2025/08/MSC_YOGA_SYLLABUS-DPES_CUTN_15082025.pdf"),
     ("Kripalu · Chandra Namaskar", "https://kripalu.org/living-kripalu/chandra-namaskar-honoring-moon-salute"),
@@ -303,6 +311,7 @@ sources = [
     ("The Art of Living · Child’s pose", "https://www.artofliving.org/us-en/yoga/yoga-poses/child-pose-shishuasana"),
     ("NHS · Flexibility exercises", "https://www.nhs.uk/live-well/exercise/flexibility-exercises/"),
 ]
-links = " · ".join(f'<a href="{url}">{label}</a>' for label, url in sources)
-document = document.removesuffix("</section>") + f'<p style="font-size:9pt">{t("Fuentes", "Sources")} — {links}</p></section>'
-destination.write_text(document + "</body></html>", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    write_course(6, t("Yoga suave · Saludo al sol A", "Yoga doux · Salutation au soleil A"), pages, sources)
