@@ -1,32 +1,16 @@
 """Generate the Spanish or French course 9 script with `python3 cours9.py es` or `fr`."""
-from cours6 import card, floor_poses, part, supported_poses, t, write_course
+from cours6 import card, floor_poses, pages as earlier_pages, part, supported_poses, t, write_course
 from cours8 import pages as previous_pages
-from poses import ALL, _cross_legs, back, chair, chair_back2, side, wall
+from poses import ALL, back, chair, chair_back2, chair_back_wide, side, wall
 
 
-def low_forearm_opening(seated):
-    arms = (("A", -86, 23), ("A", -94, 157))
-    if seated:
-        return chair_back2(arms, colored=False)
-    figure, _ = back(
-        (0, 15), 90, armR=arms[0], armL=arms[1],
-        colored=False, **_cross_legs(),
+def small_hip_hinge():
+    figure = side(
+        (0, 48), 73, head=76, armN=((31, 51), 1), armF=((29, 51), 1),
+        legN=("A", 0, -90), legF=("A", 2, -88), footN=0, footF=0,
     )
+    chair(figure, -16)
     return figure
-
-
-def small_hip_hinge(seated):
-    if seated:
-        figure = side(
-            (0, 48), 73, head=76, armN=((31, 51), 1), armF=((29, 51), 1),
-            legN=("A", 0, -90), legF=("A", 2, -88), footN=0, footF=0,
-        )
-        chair(figure, -16)
-        return figure
-    return side(
-        (0, 10), 73, head=76, armN=((29, 35), 1), armF=((27, 35), 1),
-        legN=((55, 4), 1), legF=((52, 4), 1), footN=0, footF=0,
-    )
 
 
 def forearm_wall_plank():
@@ -81,121 +65,147 @@ def triceps_stretch(seated):
     )
 
 
+def knee_plank_lower():
+    return side(
+        (16.6, 22), 24, head=24, face=-24,
+        armN=((61, 3), -1), armF=((59, 3), -1),
+        legN=((-56, 4), 1), legF=((-58, 4), 1), footN=180, footF=180,
+    )
+
+
+def resting_hug(seated):
+    if seated:
+        return chair_back2((((-10, 87), -1), ((10, 84), 1)), colored=False)
+    figure, _ = back(
+        (0, 0), 180, face_up=True, colored=False,
+        armR=((-43, -10), 1), armL=((-40, 11), -1),
+        legR=((65, -16), 1), legL=((65, 16), -1), footR=(0, 6), footL=(0, 6),
+    )
+    figure.top_mat = (-82, -45, 80, 45)
+    return figure
+
+
 ALL.update({
-    "c_low_forearm_9": lambda: low_forearm_opening(seated=True),
-    "low_forearm_floor_9": lambda: low_forearm_opening(seated=False),
-    "c_small_hinge_9": lambda: small_hip_hinge(seated=True),
-    "small_hinge_floor_9": lambda: small_hip_hinge(seated=False),
+    "c_small_hinge_9": small_hip_hinge,
     "wall_forearms_9": forearm_wall_plank,
     "wall_dog_high_9": high_wall_dog,
     "palm_raised_9": palm_raised,
     "c_palm_raised_9": lambda: palm_raised(seated=True),
     "c_triceps_stretch_9": lambda: triceps_stretch(seated=True),
     "triceps_stretch_floor_9": lambda: triceps_stretch(seated=False),
+    "knee_plank_lower_9": knee_plank_lower,
+    "c_butterfly_9": lambda: chair_back_wide("down", colored=False),
+    "c_resting_hug_9": lambda: resting_hug(seated=True),
+    "resting_hug_floor_9": lambda: resting_hug(seated=False),
 })
-floor_poses.update({"low_forearm_floor_9", "small_hinge_floor_9", "triceps_stretch_floor_9"})
+floor_poses.update({
+    "supine_knees", "triceps_stretch_floor_9", "knee_plank_lower_9",
+    "rbutterfly_f", "resting_hug_floor_9",
+})
 supported_poses.update({"wall_forearms_9", "wall_dog_high_9", "heel_raise", "palm_raised_9"})
 
 
 welcome = part("0:00–0:05", "1 · Accueil · de la planche au chien", "1 · Bienvenida · de la plancha al perro",
-    card("chair_sit", "À dire au groupe", "Para decir al grupo",
-        "Bonjour ! On reprend la salutation au soleil. Aujourd’hui, on prend le temps de sentir les appuis des mains. Dans la planche, le ventre et les bras nous soutiennent. Dans le chien, on recule les hanches pour laisser le dos s’allonger. On commence avec des gestes courts et on respire à son rythme.",
-        "¡Hola! Hoy retomamos el saludo al sol. Vamos a sentir bien el apoyo de las manos. En la plancha nos sostienen el abdomen y los brazos. En el perro llevamos las caderas atrás para alargar la espalda. Empezamos con gestos pequeños y respiramos cada una a su ritmo."),
+    card("supine_knees chair_sit", "À dire au groupe", "Para decir al grupo",
+        "Bonjour ! On commence sur le tapis avec quelques étirements doux et deux exercices pour sentir le ventre nous soutenir. On peut les faire sur chaise. Pour la salutation au soleil, on va trouver l’appui de la planche avant de plier les coudes. On prendra aussi le temps de faire un petit chien au mur. Chacune bouge à son rythme.",
+        "¡Hola! Empezamos en la esterilla con unos estiramientos suaves y dos ejercicios para sentir cómo nos sostiene el abdomen. También podemos hacerlos en la silla. Para el saludo al sol, buscamos el apoyo de la plancha antes de doblar los codos. También haremos un perro pequeño en la pared. Cada una se mueve a su ritmo."),
 )
 
-# Keep the boat and give the shoulders a gentle preparation before the wall work.
-warm_up = previous_pages[2][0]
-neck, boat, _, cat, wrists, _ = warm_up[2]
-forearms = card(
-    "c_low_forearm_9 low_forearm_floor_9",
-    "Ouvrir les avant-bras · 4 fois", "Abrir los antebrazos · 4 veces",
-    "[C] On s’assoit, pieds à plat. [/C] [SU] On s’assoit jambes pliées ou croisées. On sent les deux fesses au tapis. [/SU] On garde les coudes pliés près des côtes, paumes vers le haut. **On inspire** et on ouvre un peu les avant-bras sur les côtés. Les épaules restent souples. **On expire** et on ramène les mains devant. On sent bouger le haut des bras et s’ouvrir le devant des épaules. Quatre fois.",
-    "[C] Nos sentamos con los pies apoyados. [/C] [SU] Nos sentamos con las piernas dobladas o cruzadas y los dos glúteos apoyados. [/SU] Doblamos los codos junto a las costillas, palmas hacia arriba. **Inhalamos** y abrimos un poco los antebrazos a los lados. Los hombros quedan sueltos. **Exhalamos** y volvemos. Sentimos cómo se mueven los brazos y se abre la parte de delante de los hombros. Cuatro veces.",
-)
-hinge = card(
-    "c_small_hinge_9 small_hinge_floor_9", "Pli des hanches · 3 fois", "Flexión de caderas · 3 veces",
-    "[C] On s’assoit vers l’avant de la chaise, pieds à plat. [/C] [SU] On s’assoit pieds au sol et genoux pliés. [/SU] Mains sur le haut des cuisses, on grandit le dos. **On expire**, on incline le buste de quelques centimètres depuis le pli des hanches, puis on revient. On sent les hanches bouger. Si l’effort se concentre dans le bas du dos, on se redresse et on essaie un geste plus petit. S’il y a une douleur, on s’arrête.",
-    "[C] Nos sentamos cerca del borde de la silla con los pies apoyados. [/C] [SU] Nos sentamos con los pies en el suelo y las rodillas dobladas. [/SU] Ponemos las manos en los muslos y alargamos la espalda. **Exhalamos**, nos inclinamos unos centímetros desde las caderas y volvemos. Sentimos moverse las caderas. Si el esfuerzo se queda en la zona lumbar, volvemos a sentarnos rectas y hacemos un gesto más pequeño. Si duele, paramos.",
+breath = part("0:05–0:10", "2 · Respirer et se poser", "2 · Respirar y sentir el apoyo",
+    card("supine_knees chair_sit", "Souffle libre · 5 fois", "Respiración tranquila · 5 veces",
+        "[SU] Sur le dos, genoux pliés et pieds à plat. On sent la tête et le bassin posés. [/SU] [C] Pieds au sol et dos soutenu par le dossier. [/C] On pose les mains sur les côtes basses. **On inspire** et on sent les côtes bouger. **On expire** en relâchant les épaules. Cinq souffles, chacune à son rythme. Au tapis, on se tourne sur le côté, puis on s’aide des mains pour s’asseoir tranquillement.",
+        "[SU] Boca arriba, con las rodillas dobladas y los pies apoyados. Sentimos la cabeza y la pelvis en la esterilla. [/SU] [C] Pies en el suelo y espalda apoyada en el respaldo. [/C] Ponemos las manos en las costillas bajas. **Inhalamos** y sentimos cómo se mueven. **Exhalamos** y soltamos los hombros. Cinco respiraciones, cada una a su ritmo. En la esterilla, nos giramos de lado y usamos las manos para sentarnos despacio."),
 )
 
-practice = part("0:21–0:31", "4 · Atelier · planche, triceps et chien", "4 · Práctica · plancha, tríceps y perro",
+# Reuse familiar warm-up movements and finish with the opposite arm and leg.
+neck, boat, _, cat, wrists, reach = previous_pages[2][0][2]
+flanks = earlier_pages[2][0][2][2]
+warm_up = part("0:10–0:21", "3 · Étirements et ventre · sol ou chaise", "3 · Estiramientos y abdomen · suelo o silla",
+    neck, flanks, boat, cat, wrists, reach,
+)
+
+practice = part("0:21–0:29", "4 · Planche, puis descente", "4 · Plancha y después la bajada",
     card("", "Une démonstration de profil", "Primero lo muestro de perfil",
-        "[JU] Je vous montre chaque geste au mur. On l’essaie avant de passer au suivant. Vous pouvez aussi suivre sur une chaise stable. Prenez un souffle entre deux essais. [/JU]",
-        "[JU] Os muestro cada gesto de perfil en la pared. Probamos uno antes de pasar al siguiente. También podéis seguir en una silla firme. Tomad una respiración entre intentos. [/JU]"),
-    card("wall_press_start_8 wall_forearms_9", "Planche haute · 2 fois, 1 souffle", "Plancha alta · 2 veces, 1 respiración",
-        "[CP] Paumes au mur à hauteur et largeur d’épaules. On recule d’un petit pas. On pousse doucement le mur, bras longs. Épaules, bassin et chevilles s’alignent. On sent le ventre et le haut du dos nous tenir. Un souffle libre, puis on rapproche les pieds. Plus près du mur, l’appui est plus léger. Si les poignets gênent, on essaie les avant-bras au mur. [/CP] [C] Pieds au sol, dos long. On presse doucement les paumes sur les cuisses le temps d’un souffle, puis on relâche. [/C]",
-        "[CP] Palmas en la pared a la altura y al ancho de los hombros. Damos un paso corto atrás. Empujamos suave, con los brazos largos. Alineamos los hombros, la pelvis y los tobillos. Sentimos cómo nos sostienen el abdomen y la espalda alta. Respiramos una vez y acercamos los pies. Más cerca de la pared, apoyamos menos peso. Si molestan las muñecas, probamos con los antebrazos en la pared. [/CP] [C] Pies apoyados y espalda larga. Presionamos suave las manos sobre los muslos durante una respiración y soltamos. [/C]"),
-    card("wall_press_bend_8 wall_press_start_8", "Triceps · 3 mini-flexions", "Tríceps · 3 flexiones pequeñas",
-        "[CP] Depuis la planche au mur, on plie un peu les coudes vers l’arrière, près des côtes. La poitrine et le bassin avancent ensemble. **On expire** en repoussant le mur et on sent l’arrière des bras travailler. Si le bas du dos prend l’effort, on revient debout, on rapproche les pieds du mur et on teste un pli plus petit. [/CP] [C] Mains sur les cuisses, on presse en soufflant puis on relâche. Trois fois. [/C]",
-        "[CP] Desde la plancha en la pared, doblamos un poco los codos hacia atrás, cerca de las costillas. El pecho y la pelvis se acercan juntos. **Exhalamos** al empujar la pared y sentimos la parte de atrás de los brazos. Si el esfuerzo se queda en la zona lumbar, volvemos a ponernos de pie, acercamos los pies a la pared y probamos un gesto más pequeño. [/CP] [C] Con las manos sobre los muslos, presionamos al soltar el aire y aflojamos. Tres veces. [/C]"),
-    card("wall_press_start_8 wall_dog_high_9 c_small_hinge_9", "Chien au mur · 2 essais", "Perro en la pared · 2 veces",
-        "[CP] Mains au mur à hauteur des épaules. On se place assez près du mur. D’abord on plie un peu les genoux, puis on recule les hanches de quelques centimètres. On garde le buste haut et les bras longs, à une hauteur confortable. On cherche un dos qui s’allonge et un souffle tranquille. On revient debout entre les essais. [/CP] [C] Pieds à plat, genoux pliés et mains sur les cuisses. On incline un tout petit peu le buste depuis les hanches et on revient. [/C]",
-        "[CP] Manos en la pared a la altura de los hombros. Nos colocamos cerca de la pared. Primero doblamos un poco las rodillas y luego llevamos las caderas unos centímetros atrás. Dejamos el torso alto y los brazos largos, a una altura cómoda. Buscamos que la espalda se alargue y que la respiración siga tranquila. Nos incorporamos entre intentos. [/CP] [C] Pies apoyados, rodillas dobladas y manos sobre los muslos. Nos inclinamos un poquito desde las caderas y volvemos. [/C]"),
-    card("", "Repère pour la professeure", "Nota para la profesora",
-        "((Donne un repère à la fois. Si les bras tremblent fort ou si une douleur apparaît, invite à reprendre un appui stable et à se reposer. Si le mur reste difficile, propose la chaise.))",
-        "((Da una sola indicación cada vez. Si los brazos tiemblan mucho o aparece dolor, pide que vuelvan a un apoyo firme y descansen. Si sigue costando en la pared, ofrece la silla.))"),
+        "[JU] On essaie d’abord la planche, le temps d’un souffle. Puis je montre comment plier un peu les coudes. Choisissez le mur, le tapis si vous êtes à l’aise à genoux, ou la chaise. On fait une pause si les bras tremblent fort ou si un geste fait mal. [/JU]",
+        "[JU] Primero probamos la plancha durante una respiración. Después os muestro cómo doblar un poco los codos. Elegid la pared, la esterilla si estáis cómodas de rodillas, o la silla. Hacemos una pausa si tiemblan mucho los brazos o si un gesto duele. [/JU]"),
+    card("wall_press_start_8 wall_forearms_9", "1 · Planche au mur · 2 fois", "1 · Plancha en la pared · 2 veces",
+        "[CP] Mains au mur à la largeur des épaules. On recule d’un petit pas. On pousse doucement le mur, bras longs, et on sent le ventre nous tenir. Épaules, bassin et chevilles suivent une même ligne. Un souffle libre, puis on rapproche les pieds. Si les poignets gênent, on essaie les avant-bras. [/CP] [C] Dos long, pieds à plat. On presse doucement les mains sur les cuisses, puis on relâche. [/C]",
+        "[CP] Manos en la pared, al ancho de los hombros. Damos un paso corto atrás. Empujamos suave, con los brazos largos, y sentimos cómo nos sostiene el abdomen. Hombros, pelvis y tobillos quedan en una línea. Una respiración, luego acercamos los pies. Si molestan las muñecas, probamos con los antebrazos. [/CP] [C] Espalda larga, pies apoyados. Presionamos suave las manos sobre los muslos y soltamos. [/C]"),
+    card("wall_press_start_8 wall_press_bend_8", "2 · Mini-descente au mur · 2 fois", "2 · Bajada pequeña en la pared · 2 veces",
+        "[CP] On retrouve la planche, pieds assez près du mur. On plie les coudes près des côtes, de quelques centimètres. La poitrine et le bassin avancent ensemble. **On expire** en repoussant le mur. On sent l’arrière des bras travailler. Si l’effort se concentre dans le bas du dos, on se redresse et on essaie plus petit, pieds plus près. [/CP] [C] On presse les paumes sur les cuisses en soufflant, puis on relâche. [/C]",
+        "[CP] Volvemos a la plancha, con los pies cerca de la pared. Doblamos los codos junto a las costillas, solo unos centímetros. El pecho y la pelvis se acercan juntos. **Exhalamos** al empujar la pared y sentimos trabajar la parte de atrás de los brazos. Si el esfuerzo se queda en la zona lumbar, nos incorporamos, acercamos los pies y probamos un gesto más pequeño. [/CP] [C] Presionamos las palmas sobre los muslos al soltar el aire y aflojamos. [/C]"),
+    card("tabletop plank_knees knee_plank_lower_9",
+        "Option au tapis · planche sur les genoux, puis un petit pli",
+        "Opción en la esterilla · plancha con rodillas apoyadas y bajada pequeña",
+        "[SU] À quatre pattes, on recule les genoux d’un petit pas. Les épaules restent au-dessus des mains. On pousse les paumes et on respire une fois. Si l’appui est stable et confortable, on plie un tout petit peu les coudes vers l’arrière, puis on repousse le tapis en soufflant. On ramène les genoux sous les hanches et on se repose. [/SU]",
+        "[SU] A cuatro patas, llevamos un poco atrás las rodillas. Los hombros quedan sobre las manos. Empujamos con las palmas y respiramos una vez. Si estamos firmes y cómodas, doblamos un poquito los codos hacia atrás y empujamos el suelo al soltar el aire. Volvemos con las rodillas bajo las caderas y descansamos. [/SU]"),
 )
 
-# Keep the start of the familiar salute, then pause briefly in the plank.
-start = previous_pages[4][0][2][0]
-sun = part("0:31–0:36", "5 · Salutation au soleil A · au mur", "5 · Saludo al sol A · en la pared",
-    start,
-    card("wall_step_back_8 wall_press_start_8 wall_press_bend_8",
-        "2 · Reculer, planche, mini-flexion", "2 · Paso atrás, plancha y flexión pequeña",
-        "[CP] On sent le pied gauche porter le poids et on recule le pied droit. Puis on recule le gauche. On retrouve un appui sur les deux pieds. Bras longs, on prend un souffle dans la planche. Si l’appui est confortable, on plie un tout petit peu les coudes. [/CP] [C] On glisse le pied droit un peu derrière, puis on le ramène. Deux pieds au sol, on presse doucement les mains sur les cuisses. [/C]",
-        "[CP] Sentimos el apoyo en el pie izquierdo y llevamos el derecho atrás. Luego llevamos atrás el izquierdo. Volvemos a repartir el peso entre los dos pies. Con los brazos largos, respiramos una vez en la plancha. Si el apoyo es cómodo, doblamos un poquito los codos. [/CP] [C] Deslizamos un poco el pie derecho hacia atrás y lo traemos. Con los dos pies apoyados, presionamos suave las manos sobre los muslos. [/C]"),
-    card("wall_press_start_8 wall_dog_high_9",
-        "3 · Repousser et passer au chien", "3 · Empujar y pasar al perro",
-        "[CP] **On expire** en repoussant le mur. On retrouve les bras longs. On assouplit les genoux et on recule les hanches, juste assez pour sentir le dos s’allonger. On peut rester assez haut. [/CP] [C] On relâche les mains. On incline un peu le buste depuis les hanches, puis on revient en respirant. [/C]",
-        "[CP] **Exhalamos** al empujar la pared. Volvemos a alargar los brazos. Aflojamos las rodillas y llevamos las caderas atrás hasta sentir que la espalda se alarga. Podemos quedarnos con el torso alto. [/CP] [C] Aflojamos las manos. Nos inclinamos un poco desde las caderas y volvemos respirando. [/C]"),
-    card("wall_step_return_8 tadasana_heart",
-        "4 · Revenir par petits pas", "4 · Volver con pasos cortos",
-        "[CP] On sent l’appui à gauche pour avancer un peu le pied droit, puis l’appui à droite pour avancer le gauche. On peut faire plusieurs petits pas. Les mains restent au mur jusqu’à sentir les deux pieds à plat. On se redresse et on revient mains au cœur. [/CP] [C] On glisse le talon droit devant, puis on le ramène. On se grandit, mains au cœur. [/C] [JU] On refait à gauche. Chacune peut respirer entre deux pas. [/JU]",
-        "[CP] Sentimos el apoyo izquierdo para adelantar un poco el pie derecho. Luego sentimos el apoyo derecho para adelantar el izquierdo. Podemos dar varios pasos cortos. Las manos se quedan en la pared hasta sentir bien los dos pies. Nos incorporamos y volvemos con las manos al pecho. [/CP] [C] Deslizamos el talón derecho delante y lo traemos. Nos alargamos, manos al pecho. [/C] [JU] Repetimos con el izquierdo. Cada una puede respirar entre dos pasos. [/JU]"),
+dog = part("0:29–0:35", "5 · Chien · retrouver le recul du bassin", "5 · Perro · llevar las caderas atrás",
+    card("wall_press_start_8 wall_dog_high_9", "Au mur, buste haut · 2 essais", "En la pared, torso alto · 2 veces",
+        "[CP] Mains au mur à hauteur des épaules, pieds assez proches. On assouplit les genoux, puis on recule les hanches de quelques centimètres. On pousse les paumes et on sent le dos s’allonger. On garde le buste haut et le souffle libre. Si l’appui est difficile, on rapproche les pieds et on réduit le geste. On se redresse tranquillement. [/CP]",
+        "[CP] Manos en la pared a la altura de los hombros y pies cerca. Aflojamos las rodillas y llevamos las caderas unos centímetros atrás. Empujamos con las palmas y sentimos que la espalda se alarga. Mantenemos el torso alto y respiramos con calma. Si cuesta apoyarse, acercamos los pies y hacemos un gesto más pequeño. Nos incorporamos despacio. [/CP]"),
+    card("c_small_hinge_9 tabletop hip_back_8", "Même geste · sur chaise ou au tapis", "El mismo gesto · en la silla o en la esterilla",
+        "[C] Pieds à plat, genoux pliés, mains sur les cuisses. On incline un tout petit peu le buste depuis les hanches, puis on revient. [/C] [SU] Mains sous les épaules, genoux sous les hanches. On garde les genoux au tapis et on recule le bassin d’un petit peu. On revient à quatre pattes. Si les bras tremblent fort, on se repose, puis on peut reprendre plus haut au mur. [/SU]",
+        "[C] Pies apoyados, rodillas dobladas y manos en los muslos. Nos inclinamos un poquito desde las caderas y volvemos. [/C] [SU] Manos bajo los hombros y rodillas bajo las caderas. Dejamos las rodillas apoyadas y llevamos la pelvis un poco atrás. Volvemos a cuatro patas. Si tiemblan mucho los brazos, descansamos. Podemos retomar el gesto más arriba, en la pared. [/SU]"),
 )
 
-transfer = part("0:36–0:40", "6 · Retrouver les mêmes appuis", "6 · Encontrar los mismos apoyos",
-    card("tabletop hip_back_8 c_small_hinge_9",
-        "Petit recul des hanches · 2 fois", "Caderas un poco atrás · 2 veces",
-        "[JU] On choisit le tapis si on descend et remonte aisément. On peut reprendre le même geste au mur ou sur chaise. [/JU] [SU] À quatre pattes, mains sous les épaules et genoux sous les hanches. Les genoux restent posés. On recule le bassin de quelques centimètres, on sent le dos s’allonger, puis on revient. Deux essais tranquilles. Si les bras tremblent fort, on revient à quatre pattes, puis on se repose. On peut reprendre le geste plus haut au mur. [/SU] [CP] On fait le petit chien buste haut, puis on se redresse. [/CP] [C] On incline un peu le buste depuis les hanches et on revient. [/C]",
-        "[JU] Elegimos la esterilla si bajamos y subimos con facilidad. Podemos repetir el gesto en la pared o en la silla. [/JU] [SU] A cuatro patas, manos bajo los hombros y rodillas bajo las caderas. Dejamos las rodillas apoyadas. Llevamos la pelvis unos centímetros atrás, sentimos que se alarga la espalda y volvemos. Dos veces con calma. Si tiemblan mucho los brazos, volvemos a cuatro patas y descansamos. Podemos retomar el gesto más arriba, en la pared. [/SU] [CP] Hacemos el perro con el torso alto y volvemos a incorporarnos. [/CP] [C] Nos inclinamos un poco desde las caderas y volvemos. [/C]"),
-    card("tabletop plank_knees",
-        "Option · Planche sur les genoux, 1 souffle", "Opción · Plancha con rodillas apoyadas, 1 respiración",
-        "[SU] Si l’appui à quatre pattes est stable et confortable, on recule un peu les genoux en gardant les épaules au-dessus des mains. On pousse les paumes et on sent le ventre nous soutenir. Un souffle libre, puis on revient avec les genoux sous les hanches. Pour se relever, on reprend son appui habituel. [/SU]",
-        "[SU] Si estamos firmes y cómodas a cuatro patas, llevamos un poco atrás las rodillas con los hombros sobre las manos. Empujamos con las palmas y sentimos cómo nos sostiene el abdomen. Una respiración tranquila y volvemos con las rodillas bajo las caderas. Usamos nuestro apoyo habitual para levantarnos. [/SU]"),
+sun = part("0:35–0:41", "6 · Salutation au soleil A · au mur", "6 · Saludo al sol A · en la pared",
+    card("tadasana_heart arms_up wall_step_back_8",
+        "1 · Lever les bras et trouver la planche", "1 · Subir los brazos y encontrar la plancha",
+        "[CP] Mains au cœur. **On inspire**, on lève les bras à hauteur confortable. **On expire**, on pose les mains au mur. On sent le poids sur le pied gauche, puis on recule le pied droit et le gauche. On retrouve les deux pieds et un souffle dans la planche. [/CP] [C] On lève puis on baisse les bras. On glisse le pied droit derrière et on le ramène. [/C]",
+        "[CP] Manos al pecho. **Inhalamos** y subimos los brazos a una altura cómoda. **Exhalamos** y ponemos las manos en la pared. Sentimos el apoyo en el pie izquierdo, llevamos el derecho atrás y luego el izquierdo. Sentimos los dos pies y respiramos una vez en la plancha. [/CP] [C] Subimos y bajamos los brazos. Llevamos atrás el pie derecho y lo traemos. [/C]"),
+    card("wall_press_bend_8 wall_dog_high_9 wall_step_return_8",
+        "2 · Mini-descente, petit chien et retour", "2 · Bajada pequeña, perro y vuelta",
+        "[CP] Si l’appui est confortable, on plie un peu les coudes. **On expire** en repoussant le mur. Bras longs, genoux souples, on recule un peu les hanches. On sent les pieds au sol, on avance le droit, puis le gauche. On se redresse, mains au cœur. [/CP] [C] On presse les mains sur les cuisses. On relâche, on incline le buste un peu, puis on se redresse. [/C] [JU] On reprend en commençant à gauche. On peut respirer entre les gestes. [/JU]",
+        "[CP] Si el apoyo es cómodo, doblamos un poco los codos. **Exhalamos** al empujar la pared. Con los brazos largos y las rodillas suaves, llevamos las caderas un poco atrás. Sentimos los pies en el suelo, adelantamos el derecho y luego el izquierdo. Nos incorporamos, manos al pecho. [/CP] [C] Presionamos las manos sobre los muslos. Aflojamos, nos inclinamos un poco y nos incorporamos. [/C] [JU] Repetimos empezando con el izquierdo. Podemos respirar entre gestos. [/JU]"),
 )
 
-balance = part("0:40–0:44", "7 · Équilibre · la montagne sur demi-pointes", "7 · Equilibrio · la montaña de puntillas",
+balance = part("0:41–0:44", "7 · Équilibre · la montagne sur demi-pointes", "7 · Equilibrio · la montaña de puntillas",
     card("heel_raise palm_raised_9 c_palm_raised_9",
         "Tadasana sur demi-pointes · 2 fois", "Tadasana de puntillas · 2 veces",
         "[CP] Pieds sous le bassin, deux mains sur le dossier d’une chaise calée contre le mur. On se grandit et on fixe un point devant. On soulève les talons d’un tout petit peu. On sent l’appui sous l’avant des deux pieds et les mollets qui travaillent. Un souffle, puis on repose les talons. Deux fois. Si l’appui est sûr, on peut garder une main sur le dossier et lever l’autre bras à hauteur confortable. [/CP] [C] Assises, on soulève puis on repose les talons. On peut lever un bras, puis l’autre. [/C]",
         "[CP] Pies bajo las caderas y dos manos en el respaldo de una silla firme, contra la pared. Nos alargamos y miramos un punto fijo al frente. Levantamos los talones un poquito. Sentimos el apoyo en la parte delantera de los pies y el trabajo de las pantorrillas. Una respiración y bajamos los talones. Dos veces. Si estamos firmes, podemos dejar una mano en el respaldo y subir el otro brazo hasta una altura cómoda. [/CP] [C] Sentadas, levantamos y bajamos los talones. Podemos subir un brazo y luego el otro. [/C]"),
 )
 
-stretch = previous_pages[6][0]
-stretch_cards = list(stretch[2])
-stretch_cards[0] = card(
-    "c_small_hinge_9 small_hinge_floor_9",
-    "1 · Pince douce · 3 souffles", "1 · Pinza suave · 3 respiraciones",
-    "[C] Assises vers le bord, pieds à plat. [/C] [SU] Assises genoux pliés et pieds au sol. [/SU] On pose les mains sur les cuisses et on se grandit. On incline un tout petit peu le buste depuis les hanches. On cherche un étirement léger derrière les cuisses. Si on sent surtout le bas du dos, on se redresse un peu. Trois souffles à son rythme, puis on remonte.",
-    "[C] Nos sentamos cerca del borde, con los pies apoyados. [/C] [SU] Nos sentamos con las rodillas dobladas y los pies en el suelo. [/SU] Ponemos las manos sobre los muslos y nos alargamos. Nos inclinamos un poquito desde las caderas. Buscamos un estiramiento suave detrás de los muslos. Si lo sentimos sobre todo en la zona lumbar, subimos un poco el torso. Tres respiraciones a nuestro ritmo y volvemos.",
-)
-stretch_cards[2] = card(
-    "c_triceps_stretch_9 triceps_stretch_floor_9",
-    "3 · Arrière du bras, coude soutenu · 2 souffles par côté",
-    "3 · Parte de atrás del brazo, codo apoyado · 2 respiraciones por lado",
-    "[C] Assises, pieds à plat et dos long. [/C] [SU] Sur le dos, genoux pliés et pieds au sol. [/SU] On lève le bras droit à hauteur confortable et on plie le coude. La main droite va vers l’épaule. L’autre main soutient le bras près du coude. On relâche la nuque et on sent un léger étirement derrière le bras. On garde le coude plus bas si l’épaule tire. Deux souffles, puis on change.",
-    "[C] Sentadas, con los pies apoyados y la espalda larga. [/C] [SU] Boca arriba, con las rodillas dobladas y los pies apoyados. [/SU] Subimos el brazo derecho hasta una altura cómoda y doblamos el codo. La mano derecha va hacia el hombro. Con la otra mano sostenemos el brazo cerca del codo. Soltamos el cuello y sentimos un estiramiento suave detrás del brazo. Si tira el hombro, dejamos el codo más bajo. Dos respiraciones y cambiamos.",
+_, child, _, _, _, _, knee = previous_pages[6][0][2]
+
+stretch = part("0:44–0:53", "8 · Sept postures pour relâcher les muscles", "8 · Siete posturas para soltar los músculos",
+    card(child[0], "1 · Enfant adapté · 3 souffles", "1 · Postura del niño adaptada · 3 respiraciones",
+        child[2][1], child[2][0]),
+    card("rbutterfly_f c_butterfly_9",
+        "2 · Papillon allongé · 3 souffles", "2 · Mariposa tumbada · 3 respiraciones",
+        "[SU] Sur le dos, plantes des pieds ensemble, talons loin du bassin. Les genoux s’ouvrent à leur aise. On sent l’intérieur des cuisses se relâcher. Si ça gêne, on repose les pieds à plat. [/SU] [C] Dos au dossier, pieds un peu écartés et genoux dans le même sens. Les mains reposent sur les cuisses. [/C] Trois souffles tranquilles.",
+        "[SU] Boca arriba, juntamos las plantas de los pies, talones lejos de la pelvis. Las rodillas se abren a gusto. Sentimos cómo se sueltan los muslos por dentro. Si molesta, apoyamos los pies. [/SU] [C] Espalda apoyada, pies un poco separados y rodillas en la misma dirección. Manos sobre los muslos. [/C] Tres respiraciones tranquilas."),
+    card("triceps_stretch_floor_9 c_triceps_stretch_9",
+        "3 · Arrière du bras, coude soutenu · 2 souffles par côté",
+        "3 · Parte de atrás del brazo, codo apoyado · 2 respiraciones por lado",
+        "[SU] Sur le dos, genoux pliés et pieds au sol. [/SU] [C] Pieds à plat et dos long. [/C] On lève le bras droit à hauteur confortable. On plie le coude, main vers l’épaule. L’autre main soutient le coude. On relâche la nuque. On sent un étirement doux derrière le bras. Si l’épaule tire, on baisse le coude. Deux souffles, puis on change.",
+        "[SU] Boca arriba, rodillas dobladas y pies apoyados. [/SU] [C] Pies apoyados, espalda larga. [/C] Subimos el brazo derecho a una altura cómoda. Doblamos el codo, mano hacia el hombro. La otra mano sostiene el codo. Soltamos el cuello. Sentimos un estiramiento suave detrás del brazo. Si tira el hombro, bajamos el codo. Dos respiraciones y cambiamos."),
+    card("fig4_floor fig4_chair",
+        "4 · Fessier, jambe croisée · 2 souffles par côté",
+        "4 · Glúteo, pierna cruzada · 2 respiraciones por lado",
+        "[SU] Sur le dos, genoux pliés, on pose la cheville droite sur la cuisse gauche. [/SU] [C] On fait le même croisement, pied gauche au sol, puis on incline légèrement le buste. [/C] On laisse le genou droit s’ouvrir et on sent un étirement doux dans le fessier. Si ça gêne, on remet les deux pieds au sol. Deux souffles, puis on change.",
+        "[SU] Boca arriba, rodillas dobladas, apoyamos el tobillo derecho sobre el muslo izquierdo. [/SU] [C] Cruzamos igual, con el pie izquierdo en el suelo, y nos inclinamos un poco. [/C] Dejamos abrir la rodilla derecha y sentimos un estiramiento suave en el glúteo. Si molesta, apoyamos los dos pies. Dos respiraciones y cambiamos."),
+    card("resting_hug_floor_9 c_resting_hug_9",
+        "5 · Haut du dos, bras croisés · 3 souffles", "5 · Espalda alta, brazos cruzados · 3 respiraciones",
+        "[SU] Sur le dos, on garde les genoux pliés et la tête posée. [/SU] [C] On s’assoit, pieds à plat et dos soutenu. [/C] On croise les bras et on pose les mains sur les bras opposés. Les coudes restent souples. On relâche les épaules et on sent le haut du dos s’élargir avec le souffle. Trois souffles tranquilles, puis on ouvre les bras.",
+        "[SU] Boca arriba, dejamos las rodillas dobladas y la cabeza apoyada. [/SU] [C] Nos sentamos con los pies y la espalda bien apoyados. [/C] Cruzamos los brazos y dejamos las manos sobre el brazo contrario. Los codos quedan sueltos. Relajamos los hombros y sentimos cómo se ensancha la parte alta de la espalda al respirar. Tres respiraciones tranquilas y abrimos los brazos."),
+    card("calf_floor calf_chair",
+        "6 · Mollets · 2 souffles par côté", "6 · Pantorrillas · 2 respiraciones por lado",
+        "[SU] Sur le dos, on allonge une jambe et on garde l’autre pied à plat. [/SU] [C] On avance un talon, genou souple. [/C] On rapproche doucement les orteils du tibia en gardant le talon posé. On sent le mollet s’étirer un peu. Deux souffles, puis on relâche le pied et on change de côté.",
+        "[SU] Boca arriba, alargamos una pierna y dejamos el otro pie apoyado. [/SU] [C] Adelantamos un talón con la rodilla suave. [/C] Acercamos un poco los dedos del pie a la espinilla, con el talón apoyado. Sentimos un estiramiento suave en la pantorrilla. Dos respiraciones, soltamos el pie y cambiamos."),
+    knee,
 )
 
 pages = [
     (welcome,),
-    previous_pages[1],
-    ((warm_up[0], warm_up[1], (neck, forearms, boat, hinge, cat, wrists)),),
+    (breath,),
+    (warm_up,),
     (practice,),
-    (sun,),
-    (transfer, balance),
-    ((stretch[0], stretch[1], tuple(stretch_cards)),),
+    (dog,),
+    (sun, balance),
+    (stretch,),
     previous_pages[7],
 ]
 
@@ -203,8 +213,10 @@ sources = [
     ("NHS · Wall press-ups and calf raises", "https://www.nhs.uk/live-well/exercise/strength-exercises/"),
     ("YogaUOnline · Supported plank", "https://yogauonline.com/pose-library/7-reasons-to-practice-plank-pose-and-4-awesome-versions-to-keep-you-safe/"),
     ("YogaUOnline · Downward dog for beginners", "https://yogauonline.com/yoga-practice-teaching-tips/yoga-for-beginners/downward-facing-dog-for-beginners-5-ways-to-practice/"),
-    ("Ministry of Ayush · Common Yoga Protocol, Tadasana", "https://www.mea.gov.in/images/pdf/common-yoga-protocol-english.pdf"),
     ("YogaUOnline · Boat pose variations", "https://yogauonline.com/yoga-practice-teaching-tips/yoga-practice-tips/navasana-3-yoga-variations-for-practicing-boat-pose/"),
+    ("Yoga Basics · Balancing table", "https://www.yogabasics.com/asana/balancing-table/"),
+    ("Ministry of Ayush · Common Yoga Protocol, Tadasana", "https://www.mea.gov.in/images/pdf/common-yoga-protocol-english.pdf"),
+    ("Yoga Journal · Reclining bound angle", "https://www.yogajournal.com/poses/reclining-bound-angle-pose/"),
     ("Healthline · Supported triceps stretch", "https://www.healthline.com/health/exercise-fitness/tricep-stretches"),
     ("NHS · Back pain and exercise", "https://www.nhs.uk/conditions/back-pain/"),
 ]
