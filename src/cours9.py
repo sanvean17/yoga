@@ -1,5 +1,5 @@
 """Generate the Spanish or French course 9 script with `python3 cours9.py es` or `fr`."""
-from cours6 import card, floor_poses, pages as earlier_pages, part, supported_poses, t, write_course
+from cours6 import block, card, floor_poses, legacy, part, supported_poses, t, write_pages
 from cours8 import pages as previous_pages
 from poses import ALL, back, chair, chair_back2, chair_back_wide, side, wall
 
@@ -10,6 +10,7 @@ def small_hip_hinge():
         legN=("A", 0, -90), legF=("A", 2, -88), footN=0, footF=0,
     )
     chair(figure, -16)
+    figure.line([(-9, 56), (7, 111)], "#26756b", w=2, layer=4)
     return figure
 
 
@@ -31,6 +32,7 @@ def high_wall_dog():
     )
     wall(figure, 73, h=151)
     figure.arrow([(2, 91), (-15, 92)], bulge=1)
+    figure.line([(-9, 87), (35, 136)], "#26756b", w=2, layer=4)
     return figure
 
 
@@ -106,22 +108,34 @@ supported_poses.update({"wall_forearms_9", "wall_dog_high_9", "heel_raise", "pal
 
 
 welcome = part("0:00–0:05", "1 · Accueil · de la planche au chien", "1 · Bienvenida · de la plancha al perro",
-    card("supine_knees chair_sit", "À dire au groupe", "Para decir al grupo",
-        "Bonjour ! On commence sur le tapis avec quelques étirements doux et deux exercices pour sentir le ventre nous soutenir. On peut les faire sur chaise. Pour la salutation au soleil, on va trouver l’appui de la planche avant de plier les coudes. On prendra aussi le temps de faire un petit chien au mur. Chacune bouge à son rythme.",
-        "¡Hola! Empezamos en la esterilla con unos estiramientos suaves y dos ejercicios para sentir cómo nos sostiene el abdomen. También podemos hacerlos en la silla. Para el saludo al sol, buscamos el apoyo de la plancha antes de doblar los codos. También haremos un perro pequeño en la pared. Cada una se mueve a su ritmo."),
+    card("", "À dire au groupe", "Para decir al grupo",
+        "Bonjour ! On prépare le ventre et les épaules au tapis ou sur chaise. Dans la salutation, on trouve l’appui de la planche, puis on plie un peu les coudes avant de passer au chien.",
+        "¡Hola! Preparamos el abdomen y los hombros en la esterilla o en la silla. En el saludo al sol, buscamos el apoyo de la plancha y doblamos un poco los codos antes de pasar al perro."),
 )
 
 breath = part("0:05–0:10", "2 · Respirer et se poser", "2 · Respirar y sentir el apoyo",
     card("supine_knees chair_sit", "Souffle libre · 5 fois", "Respiración tranquila · 5 veces",
-        "[SU] Sur le dos, genoux pliés et pieds à plat. On sent la tête et le bassin posés. [/SU] [C] Pieds au sol et dos soutenu par le dossier. [/C] On pose les mains sur les côtes basses. **On inspire** et on sent les côtes bouger. **On expire** en relâchant les épaules. Cinq souffles, chacune à son rythme. Au tapis, on se tourne sur le côté, puis on s’aide des mains pour s’asseoir tranquillement.",
-        "[SU] Boca arriba, con las rodillas dobladas y los pies apoyados. Sentimos la cabeza y la pelvis en la esterilla. [/SU] [C] Pies en el suelo y espalda apoyada en el respaldo. [/C] Ponemos las manos en las costillas bajas. **Inhalamos** y sentimos cómo se mueven. **Exhalamos** y soltamos los hombros. Cinco respiraciones, cada una a su ritmo. En la esterilla, nos giramos de lado y usamos las manos para sentarnos despacio."),
+        "[SU] Sur le dos, genoux pliés et pieds à plat. [/SU] [C] Dos au dossier, pieds au sol. [/C] Mains sur les côtes basses. **On inspire** en sentant les côtes bouger, puis **on expire** en relâchant les épaules. Cinq souffles à son rythme. Au tapis, on passe sur le côté et on s’aide des mains pour s’asseoir.",
+        "[SU] Boca arriba, rodillas dobladas y pies apoyados. [/SU] [C] Espalda en el respaldo y pies en el suelo. [/C] Manos sobre las costillas bajas. **Inhalamos** y sentimos las costillas moverse. **Exhalamos** y soltamos los hombros. Cinco respiraciones a nuestro ritmo. En la esterilla, giramos de lado y nos sentamos con ayuda de las manos."),
 )
 
-# Reuse familiar warm-up movements and finish with the opposite arm and leg.
-neck, boat, _, cat, wrists, reach = previous_pages[2][0][2]
-flanks = earlier_pages[2][0][2][2]
+# Keep the familiar warm-up sequence in a compact opening page.
+_, _, _, cat, wrists, _ = previous_pages[2][0][2]
 warm_up = part("0:10–0:21", "3 · Étirements et ventre · sol ou chaise", "3 · Estiramientos y abdomen · suelo o silla",
-    neck, flanks, boat, cat, wrists, reach,
+    card("c_shoulders seated_neck", "Épaules et nuque · 2 souffles par côté", "Hombros y cuello · 2 respiraciones por lado",
+        "[SU] Assises jambes pliées ou croisées. [/SU] [C] Pieds au sol. [/C] Mains sur les cuisses. On monte et relâche les épaules trois fois. Quatre cercles dans chaque sens. Épaules basses, regard devant, on incline l’oreille vers l’épaule. On sent l’autre côté du cou s’étirer. Deux souffles, puis on change.",
+        "[SU] Sentadas con las piernas dobladas o cruzadas. [/SU] [C] Pies apoyados. [/C] Manos en los muslos. Subimos y soltamos los hombros tres veces. Cuatro círculos en cada sentido. Hombros bajos, mirada al frente. Acercamos una oreja al hombro y sentimos el otro lado del cuello. Dos respiraciones y cambiamos."),
+    card("c_side_R sidebend_R", "Flancs · 2 souffles par côté", "Costados · 2 respiraciones por lado",
+        "[SU] Assises, une main au tapis près de la hanche. [/SU] [C] Pieds au sol, une main sur l’assise. [/C] L’autre main reste à la taille ou se lève. On se grandit et on s’incline vers l’appui, les deux fesses posées. On sent le flanc s’allonger. Deux souffles, puis on change.",
+        "[SU] Sentadas, una mano en el suelo junto a la cadera. [/SU] [C] Pies apoyados, una mano en el asiento. [/C] La otra mano en la cintura o arriba. Nos alargamos y nos inclinamos hacia el apoyo, con los dos glúteos apoyados. Sentimos el estiramiento en el costado. Dos respiraciones y cambiamos."),
+    card("c_boat_8 boat_floor_8", "Petit bateau · 4 fois", "Barco suave · 4 veces",
+        "[SU] Genoux pliés, pieds au tapis, mains derrière les cuisses. [/SU] [C] Pieds à plat, mains sur les cuisses. [/C] Dos long. **On expire**, on incline le buste un tout petit peu en arrière et on revient. On sent le ventre travailler. Si le bas du dos se crispe, on réduit le geste. Quatre fois.",
+        "[SU] Rodillas dobladas, pies apoyados, manos detrás de los muslos. [/SU] [C] Pies apoyados, manos sobre los muslos. [/C] Espalda larga. **Exhalamos**, llevamos el torso un poquito atrás y volvemos. Sentimos trabajar el abdomen. Si se tensa la zona lumbar, hacemos un gesto más pequeño. Cuatro veces."),
+    cat,
+    wrists,
+    card("c_opposite_reach_8 bird_dog", "Bras et jambe opposés · 2 fois par côté", "Brazo y pierna contrarios · 2 veces por lado",
+        "[SU] À quatre pattes, mains sous les épaules. On essaie pointe gauche derrière, puis bras droit devant, un à la fois. Si l’appui est sûr, on réunit les deux gestes, pointe au tapis ou un peu décollée. [/SU] [C] Main gauche sur l’assise. On avance le talon gauche et on allonge le bras droit. [/C] On respire et on sent le ventre nous tenir. Deux fois par côté.",
+        "[SU] A cuatro patas, manos bajo los hombros. Probamos la punta izquierda atrás y el brazo derecho al frente, por separado. Si estamos firmes, unimos los dos gestos, punta apoyada o un poquito levantada. [/SU] [C] Mano izquierda en el asiento. Adelantamos el talón izquierdo y alargamos el brazo derecho. [/C] Respiramos y sentimos el apoyo del abdomen. Dos veces por lado."),
 )
 
 practice = part("0:21–0:29", "4 · Planche, puis descente", "4 · Plancha y después la bajada",
@@ -141,13 +155,13 @@ practice = part("0:21–0:29", "4 · Planche, puis descente", "4 · Plancha y de
         "[SU] A cuatro patas, llevamos un poco atrás las rodillas. Los hombros quedan sobre las manos. Empujamos con las palmas y respiramos una vez. Si estamos firmes y cómodas, doblamos un poquito los codos hacia atrás y empujamos el suelo al soltar el aire. Volvemos con las rodillas bajo las caderas y descansamos. [/SU]"),
 )
 
-dog = part("0:29–0:35", "5 · Chien · retrouver le recul du bassin", "5 · Perro · llevar las caderas atrás",
-    card("wall_press_start_8 wall_dog_high_9", "Au mur, buste haut · 2 essais", "En la pared, torso alto · 2 veces",
-        "[CP] Mains au mur à hauteur des épaules, pieds assez proches. On assouplit les genoux, puis on recule les hanches de quelques centimètres. On pousse les paumes et on sent le dos s’allonger. On garde le buste haut et le souffle libre. Si l’appui est difficile, on rapproche les pieds et on réduit le geste. On se redresse tranquillement. [/CP]",
-        "[CP] Manos en la pared a la altura de los hombros y pies cerca. Aflojamos las rodillas y llevamos las caderas unos centímetros atrás. Empujamos con las palmas y sentimos que la espalda se alarga. Mantenemos el torso alto y respiramos con calma. Si cuesta apoyarse, acercamos los pies y hacemos un gesto más pequeño. Nos incorporamos despacio. [/CP]"),
-    card("c_small_hinge_9 tabletop hip_back_8", "Même geste · sur chaise ou au tapis", "El mismo gesto · en la silla o en la esterilla",
-        "[C] Pieds à plat, genoux pliés, mains sur les cuisses. On incline un tout petit peu le buste depuis les hanches, puis on revient. [/C] [SU] Mains sous les épaules, genoux sous les hanches. On garde les genoux au tapis et on recule le bassin d’un petit peu. On revient à quatre pattes. Si les bras tremblent fort, on se repose, puis on peut reprendre plus haut au mur. [/SU]",
-        "[C] Pies apoyados, rodillas dobladas y manos en los muslos. Nos inclinamos un poquito desde las caderas y volvemos. [/C] [SU] Manos bajo los hombros y rodillas bajo las caderas. Dejamos las rodillas apoyadas y llevamos la pelvis un poco atrás. Volvemos a cuatro patas. Si tiemblan mucho los brazos, descansamos. Podemos retomar el gesto más arriba, en la pared. [/SU]"),
+dog = part("0:29–0:35", "5 · Chien · incliner le buste depuis les hanches", "5 · Perro · inclinar el torso desde las caderas",
+    card("c_small_hinge_9 hip_back_8", "1 · Sentir le pli des hanches", "1 · Sentir el pliegue de las caderas",
+        "[C] Pieds à plat. On pose les doigts au pli des hanches, là où les cuisses rejoignent le bassin. On se grandit et on incline un tout petit peu le buste depuis ce pli. La nuque suit le dos. On revient. [/C] [SU] À quatre pattes, mains sous les épaules. On garde les genoux posés et on recule un peu le bassin, puis on revient. Si les bras tremblent fort, on fait une pause. [/SU]",
+        "[C] Pies apoyados. Ponemos los dedos en el pliegue donde los muslos se unen a la pelvis. Nos alargamos y nos inclinamos un poquito desde ahí. La nuca sigue la línea de la espalda. Volvemos. [/C] [SU] A cuatro patas, manos bajo los hombros. Dejamos las rodillas apoyadas y llevamos un poco la pelvis atrás. Volvemos. Si los brazos tiemblan mucho, hacemos una pausa. [/SU]"),
+    card("wall_press_start_8 wall_dog_high_9", "2 · Refaire au mur, buste haut", "2 · Repetir en la pared, con el torso alto",
+        "[CP] Mains au mur à hauteur des épaules, pieds proches. On garde les genoux souples. En poussant doucement le mur, on recule le bassin de quelques centimètres. Le buste s’incline avec le bassin. On laisse la nuque suivre le dos et on respire. Si l’appui est difficile, on rapproche les pieds et on fait plus petit. [/CP] Le trait vert montre la direction du bassin à la nuque.",
+        "[CP] Manos en la pared a la altura de los hombros, pies cerca. Dejamos las rodillas suaves. Empujamos la pared y llevamos la pelvis unos centímetros atrás. El torso se inclina con la pelvis. Dejamos que la nuca siga la espalda y respiramos. Si cuesta apoyarse, acercamos los pies y hacemos el gesto más pequeño. [/CP] La línea verde marca la dirección de la pelvis a la nuca."),
 )
 
 sun = part("0:35–0:41", "6 · Salutation au soleil A · au mur", "6 · Saludo al sol A · en la pared",
@@ -170,7 +184,7 @@ balance = part("0:41–0:44", "7 · Équilibre · la montagne sur demi-pointes",
 
 _, child, _, _, _, _, knee = previous_pages[6][0][2]
 
-stretch = part("0:44–0:53", "8 · Sept postures pour relâcher les muscles", "8 · Siete posturas para soltar los músculos",
+stretches = (
     card(child[0], "1 · Enfant adapté · 3 souffles", "1 · Postura del niño adaptada · 3 respiraciones",
         child[2][1], child[2][0]),
     card("rbutterfly_f c_butterfly_9",
@@ -198,16 +212,32 @@ stretch = part("0:44–0:53", "8 · Sept postures pour relâcher les muscles", "
     knee,
 )
 
-pages = [
-    (welcome,),
-    (breath,),
-    (warm_up,),
-    (practice,),
-    (dog,),
-    (sun, balance),
-    (stretch,),
-    previous_pages[7],
-]
+stretch_start = part("0:44–0:48", "8 · Détente · dos, hanches et bras", "8 · Relajación · espalda, caderas y brazos", *stretches[:3])
+stretch_end = part("0:48–0:53", "8 · Détente · suite", "8 · Relajación · continuación", *stretches[3:])
+
+COMPACT_STYLE = """
+.compact-page .qcue { font-size: 10.5pt; line-height: 1.2; }
+.compact-page .qn { font-size: 11pt; }
+.compact-page .qc { padding: 1mm 1.6mm; }
+.compact-page .qf svg { max-height: 17mm; }
+.compact-page .qgrid.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.compact-page .qgrid.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.compact-page .qt { min-width: 0; }
+.compact-page .qgrid.c1 .qc.c2, .compact-opening .qgrid.c2 .qc.c2 {
+    flex-direction: row;
+    align-items: center;
+}
+.compact-page .qgrid.c1 .qf.row2, .compact-opening .qgrid.c2 .qf.row2 {
+    width: 41mm;
+    gap: 1mm;
+}
+.compact-opening .qgrid.c2 { grid-template-columns: minmax(0, 1fr); }
+.compact-opening .qcue { line-height: 1.17; }
+.compact-opening .vb { margin-block: .35mm; padding-block: .25mm; }
+.compact-flow .qgrid.c1 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.compact-flow .qgrid.c1 .qc.c2 { flex-direction: column; }
+.compact-flow .qgrid.c1 .qf.row2 { width: 100%; }
+"""
 
 sources = [
     ("NHS · Wall press-ups and calf raises", "https://www.nhs.uk/live-well/exercise/strength-exercises/"),
@@ -222,5 +252,19 @@ sources = [
 ]
 
 
+def blocks(*sections):
+    return "".join(block(*section) for section in sections)
+
+
 if __name__ == "__main__":
-    write_course(9, t("Yoga suave · De la plancha al perro", "Yoga doux · De la planche au chien"), pages, sources)
+    practice_heading = legacy["part"](1, "De pie, en la silla o en la esterilla", "Debout, sur chaise ou au tapis")
+    rest_heading = legacy["part"](2, "En la silla o en el suelo", "Sur la chaise ou au sol")
+    pages = [
+        ("pg compact-page compact-opening", blocks(welcome, breath, warm_up)),
+        ("pg compact-page", practice_heading + blocks(practice, dog)),
+        ("pg compact-page", f'<div class="compact-flow">{block(*sun)}</div>' + block(*balance)
+         + rest_heading + f'<div class="floor-page">{block(*stretch_start)}</div>'),
+        ("pg compact-page floor-page", blocks(stretch_end, *previous_pages[7])),
+    ]
+    title = t("Yoga suave · De la plancha al perro", "Yoga doux · De la planche au chien")
+    write_pages(9, title, pages, sources, COMPACT_STYLE)

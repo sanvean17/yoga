@@ -131,8 +131,11 @@ def block(time, name, exercises):
     cols = 3 if number in {"3", "8"} else (2 if number in {"2", "4", "5"} else 1)
     cards = [render_card(*entry) for entry in exercises]
     if number == "8":
-        layout = legacy["grid"](cards[:6], cols=3)
-        layout += legacy["grid"](cards[6:], cols=1)
+        if len(cards) % 3 == 1:
+            layout = legacy["grid"](cards[:-1], cols=3)
+            layout += legacy["grid"](cards[-1:], cols=1)
+        else:
+            layout = legacy["grid"](cards, cols=3)
     elif number == "4":
         layout = legacy["grid"](cards[:1], cols=1)
         layout += legacy["grid"](cards[1:3], cols=2)
@@ -270,27 +273,35 @@ CSS = legacy["CSS"] + """
 .floor-page .qgrid.c1 .qf.row2 { width: 46mm; gap: 1.5mm; }
 """
 
-def write_course(number, title, course_pages, references):
+def write_pages(number, title, course_pages, references, extra_css=""):
     language = "fr" if fr else "es"
     top = legacy["P_ALL"][0].replace("Clase 5", f"Clase {number}").replace("Cours 5", f"Cours {number}")
     top = re.sub(r"<h1>.*?</h1>", f"<h1>{title}</h1>", top)
     document = (f'<!doctype html><html lang="{language}"><meta charset="utf-8">'
-                f'<title>{title}</title><style>{CSS}</style><body>')
-    for index, page in enumerate(course_pages):
-        if index != 1:
-            page_class = "pg floor-page" if index == 6 else "pg"
-            document += f'<section class="{page_class}">' + (top if index == 0 else "")
-        if index == 3:
-            document += legacy["part"](1, "De pie, en la silla o en la esterilla", "Debout, sur chaise ou au tapis")
-        if index == 6:
-            document += legacy["part"](2, "En la silla o en el suelo", "Sur la chaise ou au sol")
-        document += "".join(block(*entry) for entry in page)
-        if index != 0:
-            document += "</section>"
+                f'<title>{title}</title><style>{CSS}{extra_css}</style><body>')
+    for index, (page_class, content) in enumerate(course_pages):
+        heading = top if index == 0 else ""
+        document += f'<section class="{page_class}">{heading}{content}</section>'
     links = " · ".join(f'<a href="{url}">{label}</a>' for label, url in references)
     document = document.removesuffix("</section>") + f'<p style="font-size:9pt">{t("Fuentes", "Sources")} — {links}</p></section>'
     destination = Path(__file__).resolve().parent.parent / "build" / f"yoga_clase{number}_{language.upper()}.html"
     destination.write_text(document + "</body></html>", encoding="utf-8")
+
+
+def write_course(number, title, course_pages, references):
+    layout = []
+    for index, page in enumerate(course_pages):
+        content = "".join(block(*entry) for entry in page)
+        if index == 1:
+            page_class, opening = layout[0]
+            layout[0] = (page_class, opening + content)
+            continue
+        if index == 3:
+            content = legacy["part"](1, "De pie, en la silla o en la esterilla", "Debout, sur chaise ou au tapis") + content
+        if index == 6:
+            content = legacy["part"](2, "En la silla o en el suelo", "Sur la chaise ou au sol") + content
+        layout.append(("pg floor-page" if index == 6 else "pg", content))
+    write_pages(number, title, layout, references)
 
 
 sources = [
