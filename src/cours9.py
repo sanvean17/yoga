@@ -207,8 +207,8 @@ balance = part("0:41–0:44", "7b · Équilibre, jambe basse devant", "7b · Equ
     card("low_leg_balance_9 heel_c",
         "Vers Utthita Hasta Padangusthasana · 1 souffle par côté",
         "Hacia Utthita Hasta Padangusthasana · 1 respiración por lado",
-        "[CP] Deux mains sur le dossier, regard fixe devant. On sent le poids sur le pied gauche. On avance le talon droit, comme au début. Buste haut, genou d’appui souple. Si on est stable, on décolle un peu le talon droit. On sent la jambe gauche travailler. Un souffle, on repose, puis on change. [/CP] [C] Pied gauche à plat, on avance le talon droit. Un souffle, on revient et on change. [/C]",
-        "[CP] Dos manos en el respaldo, mirada fija al frente. Sentimos el peso en el pie izquierdo. Deslizamos el talón derecho hacia delante, como al principio. Torso alto y rodilla de apoyo suave. Si estamos firmes, levantamos un poquito el talón derecho. Sentimos el trabajo en la pierna izquierda. Respiramos una vez, apoyamos el pie y cambiamos. [/CP] [C] Con el pie izquierdo apoyado, adelantamos el talón derecho. Una respiración, volvemos y cambiamos. [/C]"),
+        "[CP] Deux mains sur le dossier, regard fixe devant. On sent le poids sur le pied gauche. On glisse le talon droit devant, orteils levés. Buste haut, genou d’appui souple. Si on est stable, on soulève le pied droit de quelques centimètres. On sent la jambe gauche travailler. Un souffle, on repose, puis on change. [/CP] [C] Pied gauche à plat, on avance le talon droit. Un souffle, on revient et on change. [/C]",
+        "[CP] Dos manos en el respaldo, mirada fija al frente. Sentimos el peso en el pie izquierdo. Deslizamos el talón derecho hacia delante, con los dedos arriba. Torso alto y rodilla de apoyo suave. Si estamos firmes, levantamos el pie derecho unos centímetros. Sentimos el trabajo en la pierna izquierda. Una respiración, apoyamos el pie y cambiamos. [/CP] [C] Con el pie izquierdo apoyado, adelantamos el talón derecho. Una respiración, volvemos y cambiamos. [/C]"),
 )
 
 _, child, _, _, _, _, knee = previous_pages[6][0][2]
